@@ -87,7 +87,7 @@ input{background:#17181b;color:#e9eaec;border-color:#44474e}
   <div class="info"><strong id="judul"></strong><a class="btn" id="yt" target="_blank" rel="noopener">Buka di YouTube</a></div>
 
   <div class="remote" aria-label="Remote">
-    <button class="merah" data-r="power">⏻</button><button data-r="mute">🔇</button><button data-r="full">⛶</button>
+    <button class="merah" data-r="power">OFF</button><button data-r="mute">🔇</button><button data-r="full">⛶</button>
     <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
     <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
     <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
@@ -112,18 +112,18 @@ const bawaan=[
  {"nama": "RCTI", "url": "https://www.rctiplus.com/tv/rcti", "di": "RCTI+", "grup": "MNC Media"},
  {"nama": "MNCTV", "url": "https://www.rctiplus.com/tv/mnctv", "di": "RCTI+", "grup": "MNC Media"},
  {"nama": "GTV", "url": "https://www.rctiplus.com/tv/gtv", "di": "RCTI+", "grup": "MNC Media"},
- {"nama": "iNews", "url": "https://www.rctiplus.com/tv/inews", "di": "RCTI+", "grup": "MNC Media"},
+ {"nama": "iNews", "ch": "UCoSkllfpgmFHtbVK835QaQg", "grup": "MNC Media"},
  {"nama": "SCTV", "url": "https://www.vidio.com/live/204-sctv", "di": "Vidio", "grup": "Emtek / SCM"},
  {"nama": "Indosiar", "url": "https://www.vidio.com", "di": "Vidio", "grup": "Emtek / SCM"},
  {"nama": "Moji", "url": "https://www.vidio.com", "di": "Vidio", "grup": "Emtek / SCM"},
  {"nama": "Mentari TV", "url": "https://www.vidio.com", "di": "Vidio", "grup": "Emtek / SCM"},
  {"nama": "Trans TV", "url": "https://www.transtv.co.id/live/streaming-tv/transtv", "di": "Trans TV", "grup": "Trans Media"},
  {"nama": "Trans7", "url": "https://www.trans7.co.id/live-streaming", "di": "Trans7", "grup": "Trans Media"},
- {"nama": "CNN Indonesia", "url": "https://www.transtv.co.id/live/cnn", "di": "Trans TV", "grup": "Trans Media"},
+ {"nama": "CNN Indonesia", "ch": "UCKII0Ml9S5wneKbHswmUrIQ", "grup": "Trans Media"},
  {"nama": "CNBC Indonesia", "url": "https://www.cnbcindonesia.com/tv", "di": "CNBC Indonesia", "grup": "Trans Media"},
  {"nama": "tvOne", "ch": "UCER4rvDnRBPr_ncYW4UCZjg", "grup": "VIVA"},
  {"nama": "ANTV", "url": "https://www.youtube.com/results?search_query=ANTV+live+streaming", "di": "YouTube (cari)", "grup": "VIVA"},
- {"nama": "Metro TV", "url": "https://www.metrotvnews.com/live", "di": "Metro TV", "grup": "Media Group"},
+ {"nama": "Metro TV", "ch": "UCzl0OrB3-ehunyotIQvK77A", "grup": "Media Group"},
  {"nama": "Magna Channel", "url": "https://www.youtube.com/results?search_query=Magna+Channel+live+streaming", "di": "YouTube (cari)", "grup": "Media Group"},
  {"nama": "BN Channel", "url": "https://www.metrotvnews.com/live-bn", "di": "Metro TV", "grup": "Media Group"},
  {"nama": "TVRI Nasional", "ch": "UCyIMsCzDRm8_y_6wM26_PWQ", "grup": "TVRI"},
@@ -134,15 +134,15 @@ const bawaan=[
  {"nama": "RTV", "url": "https://www.transtv.co.id/live/streaming-tv/rtv", "di": "Trans TV", "grup": "Nasional Lainnya"},
  {"nama": "MDTV", "url": "https://www.transtv.co.id/live/streaming-tv/mdtv", "di": "Trans TV", "grup": "Nasional Lainnya"},
  {"nama": "BTV", "url": "https://www.transtv.co.id/live/streaming-tv/btv", "di": "Trans TV", "grup": "Nasional Lainnya"},
- {"nama": "Garuda TV", "url": "https://www.transtv.co.id/live/streaming-tv/garudatv", "di": "Trans TV", "grup": "Nasional Lainnya"},
- {"nama": "Nusantara TV", "url": "https://www.transtv.co.id/live/streaming-tv/nusantaratv", "di": "Trans TV", "grup": "Nasional Lainnya"}
+ {"nama": "Garuda TV", "ch": "UCmXp0n4Oq8DGzjRZj3EvG4Q", "grup": "Nasional Lainnya"},
+ {"nama": "Nusantara TV", "ch": "UCAMpZJJNQPZ6q7ZYKJV1igQ", "grup": "Nasional Lainnya"}
 ];
 const $=id=>document.getElementById(id);
 const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let tambahan=baca("mank_ch",[]), aktif=baca("mank_aktif2",0);
 
-function putar(i){
+function putar(i,langsung){
   const semua=bawaan.concat(tambahan);
   if(!semua[i]) i=0;
   aktif=i; tulis("mank_aktif2",i);
@@ -160,6 +160,8 @@ function putar(i){
   $("luarLink").href=link; $("luarLink").textContent="▶ Tonton "+c.nama+" di "+(c.di||"");
   $("judul").textContent="🔴 "+c.nama;
   gambar();
+  // channel luar: sekali tekan langsung ke halaman siarannya
+  if(langsung&&c.url) location.href=c.url;
 }
 function gambar(){
   let grup;
@@ -169,7 +171,7 @@ function gambar(){
     if(g!==grup){grup=g; const h=document.createElement("h3"); h.textContent=g; isi.push(h)}
     const b=document.createElement("button");
     b.textContent=(i+1)+". "+c.nama; if(i===aktif) b.className="aktif";
-    b.onclick=()=>putar(i); isi.push(b);
+    b.onclick=()=>{putar(i,true); if(!c.url) document.querySelector(".layar").scrollIntoView({behavior:"smooth"})}; isi.push(b);
   });
   $("daftar").replaceChildren(...isi);
 }
@@ -181,7 +183,7 @@ document.querySelector(".remote").onclick=e=>{
     // dua digit: tunggu sebentar sebelum pindah channel
     angka+=b.dataset.n; $("judul").textContent="CH "+angka;
     clearTimeout(tunda);
-    tunda=setTimeout(()=>{const n=+angka; angka=""; putar(n>=1&&n<=jumlah()?n-1:aktif)},angka.length>1?200:1000);
+    tunda=setTimeout(()=>{const n=+angka; angka=""; if(n>=1&&n<=jumlah()) putar(n-1,true); else putar(aktif)},angka.length>1?200:1000);
     return;
   }
   const r=b.dataset.r;
